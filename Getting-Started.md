@@ -34,3 +34,35 @@ Note: These instructions are written with Raspberry Pis in mind.
    1. Check the logs to ensure there are no errors: `docker-compose logs petnet-feeder-service`
 1. Bring the rest of the compose file up: `docker-compose up -d`
    1. The frontend should be available at https://<your_ip> 
+
+# Getting Your Feeder to Communicate
+You are going to need to configure some form of configurable DNS server on your network if you don't already have one and configure your DHCP server (likely integrated into your Modem/WiFi router) to use this server. In the future, we are planning on shipping some form of Raspberry Pi image to remove this requirement. For now though, it is the only way to make this work. 
+
+**Note:** We know this is a huge hurdle for most people. If you want to help us make this process easier or need help getting started, join our Slack. Instructions are in the README.
+
+You will need to configure your DNS server to respond with the IP of your FeederNet instance on the following records:
+ - api.arrowconnect.io
+ - mqtt-a01.arrowconnect.io
+
+Once you have confirmed your DNS setup is correct, your feeder should eventually show up in the application. 
+
+## Example Configurations
+
+These are just two examples of verified working configurations that the maintainers of this application are using. They may not fit perfectly into your network.
+
+### dnsmasq
+- Create a hosts file for dnsmasq in `/etc/dnsmasq.hosts`:
+```
+10.0.0.112   api.arrowconnect.io
+10.0.0.112   mqtt-a01.arrowconnect.io
+```
+
+- Add this line to your `/etc/dnsmasq.conf`:
+```
+addn-hosts=/etc/dnsmasq.hosts
+```
+
+- Restart dnsmasq.
+
+## This isn't working!
+Double check your DNS, DHCP, and network configuration. Ensure that ports `8883` (MQTTS) and `443` (HTTPS) on the FeederNet server are reachable from the network your feeder is on.
