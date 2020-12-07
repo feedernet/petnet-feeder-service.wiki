@@ -36,7 +36,7 @@ Note: These instructions are written with Raspberry Pis in mind.
    1. The frontend should be available at https://<your_ip> 
 
 # Getting Your Feeder to Communicate
-You are going to need to configure some form of configurable DNS server on your network if you don't already have one and configure your DHCP server (likely integrated into your Modem/WiFi router) to use this server. In the future, we are planning on shipping some form of Raspberry Pi image to remove this requirement. For now though, it is the only way to make this work. 
+You are going to need to setup some form of configurable DNS server on your network if you don't already have one and configure your DHCP server (likely integrated into your Modem/WiFi router) to use this server. In the future, we are planning on shipping some form of Raspberry Pi image to remove this requirement. For now though, it is the only way to make this work. 
 
 **Note:** We know this is a huge hurdle for most people. If you want to help us make this process easier or need help getting started, join our Slack. Instructions are in the README.
 
