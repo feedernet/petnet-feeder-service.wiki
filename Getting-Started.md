@@ -51,10 +51,16 @@ Once you have confirmed your DNS setup is correct, your feeder should eventually
 These are just two examples of verified working configurations that the maintainers of this application are using. They may not fit perfectly into your network.
 
 ### dnsmasq
+- Install and enable dnsmasq:
+```
+sudo apt install dnsmasq dnsutils
+sudo systemctl enable dnsmasq
+sudo systemctl start dnsmasq
+```
 - Create a hosts file for dnsmasq in `/etc/dnsmasq.hosts`:
 ```
-10.0.0.112   api.arrowconnect.io
-10.0.0.112   mqtt-a01.arrowconnect.io
+{IP of Device}   api.arrowconnect.io
+{IP of Device}   mqtt-a01.arrowconnect.io
 ```
 
 - Add this line to your `/etc/dnsmasq.conf`:
@@ -62,7 +68,13 @@ These are just two examples of verified working configurations that the maintain
 addn-hosts=/etc/dnsmasq.hosts
 ```
 
-- Restart dnsmasq.
+- Restart dnsmasq and verify your config.
+```
+sudo systemctl restart dnsmasq
+
+dig @localhost api.arrowconnect.io +short
+10.0.0.112  # This should be the IP you provided above.
+```
 
 ## This isn't working!
 Double check your DNS, DHCP, and network configuration. Ensure that ports `8883` (MQTTS) and `443` (HTTPS) on the FeederNet server are reachable from the network your feeder is on.
