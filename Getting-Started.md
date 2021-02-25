@@ -31,7 +31,7 @@ Note: These instructions are written with Raspberry Pis in mind.
    1. Also, you may need to change some of the variables in the "environment" section to fit your setup.
 1. Create a data directory and copy the [sample Nginx configuration](https://github.com/petnet-independence-project/petnet-feeder-service/blob/master/sample/nginx.conf) to `data/nginx.conf`.
    1. `curl -fsSL https://raw.githubusercontent.com/feedernet/petnet-feeder-service/master/sample/nginx.conf -o data/nginx.conf`
-1. Start just the project container: `docker-compose start -d petnet-feeder-service`
+1. Start just the project container: `docker-compose up -d petnet-feeder-service`
    1. This will allow the application to generate the necessary certificates for the SSL proxy to use.
    1. Check the logs to ensure there are no errors: `docker-compose logs petnet-feeder-service`
 1. Bring the rest of the compose file up: `docker-compose up -d`
